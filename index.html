@@ -1,0 +1,2329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#12a99a">
+
+  <title>Android Phone Packages</title>
+
+  <style>
+    :root {
+      --text: #ffffff;
+      --green: #2fd66e;
+      --green-dark: #1dbb5a;
+
+      font-family:
+        Inter,
+        ui-rounded,
+        "SF Pro Display",
+        "SF Pro Text",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+
+      background: #087d78;
+      color: var(--text);
+
+      -webkit-font-smoothing: antialiased;
+
+      user-select: none;
+    }
+
+    button {
+      border: 0;
+      padding: 0;
+
+      font: inherit;
+      color: inherit;
+
+      background: none;
+
+      cursor: pointer;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* APP */
+
+    .app {
+      position: relative;
+
+      width: min(100%,430px);
+      height: 100dvh;
+
+      margin: 0 auto;
+
+      overflow: hidden;
+
+      isolation: isolate;
+
+      background:
+        radial-gradient(
+          ellipse at 8% 4%,
+          rgba(220,255,91,.95) 0%,
+          rgba(183,242,79,.67) 17%,
+          transparent 40%
+        ),
+
+        radial-gradient(
+          ellipse at 96% 16%,
+          rgba(255,117,96,.86) 0%,
+          rgba(255,105,100,.51) 20%,
+          transparent 42%
+        ),
+
+        radial-gradient(
+          ellipse at 3% 82%,
+          rgba(39,230,206,.82) 0%,
+          transparent 40%
+        ),
+
+        radial-gradient(
+          ellipse at 94% 85%,
+          rgba(255,204,79,.74) 0%,
+          transparent 37%
+        ),
+
+        radial-gradient(
+          ellipse at 52% 49%,
+          rgba(34,201,173,.39) 0%,
+          transparent 50%
+        ),
+
+        linear-gradient(
+          145deg,
+          #0b9f94 0%,
+          #19b99d 23%,
+          #54c982 47%,
+          #a4d958 70%,
+          #e1d958 100%
+        );
+    }
+
+    .texture {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: -5;
+
+      opacity: .2;
+
+      pointer-events: none;
+
+      background-image:
+        radial-gradient(
+          rgba(255,255,255,.24) .75px,
+          transparent .8px
+        );
+
+      background-size:
+        4px 4px;
+
+      mix-blend-mode: soft-light;
+    }
+
+    .glow {
+      position: absolute;
+
+      z-index: -4;
+
+      border-radius: 50%;
+
+      pointer-events: none;
+
+      filter: blur(52px);
+
+      opacity: .72;
+    }
+
+    .glow.one {
+      width: 225px;
+      height: 225px;
+
+      right: -115px;
+      top: 225px;
+
+      background:
+        rgba(255,117,99,.35);
+    }
+
+    .glow.two {
+      width: 205px;
+      height: 205px;
+
+      left: -100px;
+      bottom: 50px;
+
+      background:
+        rgba(215,255,85,.34);
+    }
+
+    @media (min-width:520px) {
+      body {
+        background: #066c69;
+      }
+
+      .app {
+        height:
+          calc(100dvh - 28px);
+
+        margin-top: 14px;
+
+        border-radius: 34px;
+
+        box-shadow:
+          0 35px 90px
+          rgba(6,80,74,.42);
+      }
+    }
+
+    /* CATALOG */
+
+    .catalog {
+      position: relative;
+
+      z-index: 2;
+
+      width: 100%;
+      height: 100%;
+
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      padding:
+        calc(18px + env(safe-area-inset-top))
+        16px
+        calc(108px + env(safe-area-inset-bottom));
+
+      scrollbar-width: none;
+
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .catalog::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone-list {
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 10px;
+    }
+
+    /* PHONE CARD */
+
+    .phone-card {
+      position: relative;
+
+      width: 100%;
+      height: 122px;
+
+      padding:
+        8px
+        9px;
+
+      display: grid;
+
+      grid-template-columns:
+        114px
+        1fr
+        52px;
+
+      gap: 9px;
+
+      align-items: center;
+
+      overflow: hidden;
+
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(7,99,91,.61),
+          rgba(66,103,63,.42)
+        );
+
+      border:
+        1px solid
+        rgba(255,255,255,.22);
+
+      box-shadow:
+        0 10px 27px
+        rgba(2,74,67,.18),
+        inset
+        0 1px 0
+        rgba(255,255,255,.08);
+
+      backdrop-filter:
+        blur(15px);
+
+      -webkit-backdrop-filter:
+        blur(15px);
+
+      transition:
+        transform .16s ease,
+        background .25s ease,
+        border-color .25s ease;
+    }
+
+    .phone-card::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      background:
+        linear-gradient(
+          110deg,
+          rgba(255,255,255,.07),
+          transparent 40%
+        );
+    }
+
+    .phone-card:active {
+      transform: scale(.988);
+    }
+
+    .phone-card.selected {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(12,139,111,.7),
+          rgba(62,139,91,.46)
+        );
+
+      border-color:
+        rgba(126,255,183,.77);
+
+      box-shadow:
+        0 0 0 2px
+        rgba(72,236,140,.14),
+
+        0 10px 27px
+        rgba(2,74,67,.18);
+    }
+
+    /* WHITE BACKGROUND BEHIND PHONE */
+
+    .phone-image-area {
+      position: relative;
+
+      z-index: 2;
+
+      width: 114px;
+      height: 103px;
+
+      padding:
+        5px
+        6px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+
+      border-radius: 14px;
+
+      background:
+        #ffffff;
+
+      box-shadow:
+        0 7px 17px
+        rgba(5,80,72,.18),
+
+        inset
+        0 0 0 1px
+        rgba(0,0,0,.025);
+    }
+
+    .phone-image {
+      width: 100%;
+      height: 100%;
+
+      max-width: 102px;
+      max-height: 92px;
+
+      object-fit: contain;
+
+      mix-blend-mode: normal;
+
+      filter: none;
+
+      transition:
+        transform .25s ease;
+    }
+
+    .phone-card.selected
+    .phone-image {
+      transform:
+        scale(1.045);
+    }
+
+    /* FALLBACK */
+
+    .android-fallback {
+      display: none;
+
+      position: relative;
+
+      width: 62px;
+      height: 89px;
+
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #263d3a,
+          #101b1a
+        );
+
+      border:
+        2px solid
+        rgba(0,0,0,.23);
+    }
+
+    .android-fallback::before {
+      content: "";
+
+      position: absolute;
+
+      left: 6px;
+      right: 6px;
+      top: 6px;
+      bottom: 6px;
+
+      border-radius: 8px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #d9ef58,
+          #42db9d 45%,
+          #1ba8ae
+        );
+    }
+
+    .android-fallback::after {
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+      top: 10px;
+
+      width: 5px;
+      height: 5px;
+
+      transform:
+        translateX(-50%);
+
+      border-radius: 50%;
+
+      background: #161918;
+    }
+
+    /* COPY */
+
+    .phone-data {
+      position: relative;
+
+      z-index: 2;
+
+      min-width: 0;
+    }
+
+    .brand {
+      margin-bottom: 3px;
+
+      color:
+        rgba(255,255,255,.7);
+
+      font-size: 9px;
+      font-weight: 650;
+    }
+
+    .model {
+      overflow: hidden;
+
+      font-size: 17px;
+      font-weight: 850;
+
+      line-height: 1.07;
+
+      letter-spacing: -.04em;
+
+      color: white;
+
+      text-shadow:
+        0 2px 7px
+        rgba(0,70,64,.2);
+    }
+
+    .storage {
+      margin-top: 7px;
+
+      color:
+        rgba(255,255,255,.62);
+
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    /* SELECT */
+
+    .select-button {
+      position: relative;
+
+      z-index: 3;
+
+      width: 48px;
+      height: 48px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 14px;
+
+      color:
+        #404646;
+
+      background:
+        #ffffff;
+
+      box-shadow:
+        0 6px 16px
+        rgba(2,75,69,.16);
+
+      transition:
+        transform .16s ease,
+        color .2s ease,
+        background .2s ease;
+    }
+
+    .select-button:active {
+      transform:
+        scale(.9);
+    }
+
+    .select-button.selected {
+      color: white;
+
+      background:
+        linear-gradient(
+          145deg,
+          #48e795,
+          #14bd69
+        );
+
+      box-shadow:
+        0 6px 16px
+        rgba(20,202,103,.3);
+    }
+
+    .plus-icon {
+      position: relative;
+
+      width: 27px;
+      height: 27px;
+    }
+
+    .plus-icon::before,
+    .plus-icon::after {
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      border-radius: 99px;
+
+      background:
+        currentColor;
+
+      transform:
+        translate(-50%,-50%);
+    }
+
+    .plus-icon::before {
+      width: 25px;
+      height: 3px;
+    }
+
+    .plus-icon::after {
+      width: 3px;
+      height: 25px;
+    }
+
+    .check-icon {
+      display: none;
+
+      width: 23px;
+      height: 14px;
+
+      border-left:
+        4px solid white;
+
+      border-bottom:
+        4px solid white;
+
+      transform:
+        translateY(-3px)
+        rotate(-45deg);
+    }
+
+    .select-button.selected
+    .plus-icon {
+      display: none;
+    }
+
+    .select-button.selected
+    .check-icon {
+      display: block;
+    }
+
+    /* CTA */
+
+    .bottom-panel {
+      position: absolute;
+
+      z-index: 30;
+
+      left: 16px;
+      right: 16px;
+
+      bottom:
+        calc(
+          14px +
+          env(safe-area-inset-bottom)
+        );
+
+      padding: 6px;
+
+      border-radius: 19px;
+
+      background:
+        rgba(7,103,93,.84);
+
+      border:
+        1px solid
+        rgba(255,255,255,.16);
+
+      box-shadow:
+        0 13px 30px
+        rgba(2,79,70,.24);
+
+      backdrop-filter:
+        blur(17px);
+    }
+
+    .cta {
+      width: 100%;
+      height: 57px;
+
+      border-radius: 14px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          #f89b55,
+          #f15d62
+        );
+
+      border:
+        1px solid
+        rgba(255,255,255,.3);
+
+      box-shadow:
+        0 8px 21px
+        rgba(220,79,73,.27);
+
+      font-size: 16px;
+      font-weight: 850;
+
+      transition:
+        transform .15s ease;
+    }
+
+    .cta:active {
+      transform:
+        scale(.98);
+    }
+
+    .cta.shake {
+      animation:
+        shake
+        .4s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-7px);
+      }
+
+      50% {
+        transform: translateX(7px);
+      }
+
+      75% {
+        transform: translateX(-4px);
+      }
+    }
+
+    /* DELIVERY */
+
+    .delivery-overlay {
+      position: absolute;
+
+      z-index: 100;
+
+      inset: 0;
+
+      opacity: 0;
+      visibility: hidden;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at 8% 5%,
+          rgba(215,255,87,.82),
+          transparent 35%
+        ),
+
+        radial-gradient(
+          ellipse at 96% 17%,
+          rgba(255,119,99,.72),
+          transparent 38%
+        ),
+
+        radial-gradient(
+          ellipse at 8% 84%,
+          rgba(38,226,206,.72),
+          transparent 40%
+        ),
+
+        radial-gradient(
+          ellipse at 90% 86%,
+          rgba(255,211,75,.66),
+          transparent 37%
+        ),
+
+        linear-gradient(
+          145deg,
+          #0ba193 0%,
+          #24bb9b 40%,
+          #70ca7b 70%,
+          #cfd95b 100%
+        );
+
+      transition:
+        opacity .3s ease,
+        visibility .3s ease;
+    }
+
+    .delivery-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .delivery-overlay::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      opacity: .2;
+
+      background-image:
+        radial-gradient(
+          rgba(255,255,255,.24) .7px,
+          transparent .8px
+        );
+
+      background-size:
+        4px 4px;
+    }
+
+    /* ROAD */
+
+    .road {
+      position: absolute;
+
+      left: 0;
+      right: 0;
+      bottom: 0;
+
+      height: 126px;
+
+      background:
+        linear-gradient(
+          to top,
+          rgba(4,93,83,.26),
+          transparent
+        );
+    }
+
+    .road::before {
+      content: "";
+
+      position: absolute;
+
+      left: -10%;
+      right: -10%;
+      bottom: 28px;
+
+      height: 68px;
+
+      border-radius:
+        40px
+        40px
+        0
+        0;
+
+      background:
+        linear-gradient(
+          180deg,
+          #465d59,
+          #2c3d3a
+        );
+    }
+
+    .road::after {
+      content: "";
+
+      position: absolute;
+
+      left: 8%;
+      right: 8%;
+      bottom: 59px;
+
+      height: 4px;
+
+      background:
+        repeating-linear-gradient(
+          to right,
+          rgba(255,255,255,.92) 0 26px,
+          transparent 26px 44px
+        );
+
+      opacity: .68;
+    }
+
+    /* TRUCK */
+
+    .truck-scene {
+      position: absolute;
+
+      left: 50%;
+      bottom: 54px;
+
+      width: 350px;
+      height: 250px;
+
+      transform:
+        translateX(-50%);
+
+      transition:
+        opacity .35s ease,
+        transform .35s ease;
+    }
+
+    .truck {
+      position: absolute;
+
+      left: 50%;
+      bottom: 0;
+
+      width: 290px;
+      height: 160px;
+
+      transform:
+        translateX(-50%);
+
+      transition:
+        transform 1s
+        cubic-bezier(.25,.8,.2,1);
+
+      will-change:
+        transform;
+    }
+
+    .truck.drive-away {
+      transform:
+        translateX(220%)
+        translateY(-2px);
+    }
+
+    .truck-body {
+      position: absolute;
+
+      left: 22px;
+      bottom: 28px;
+
+      width: 175px;
+      height: 72px;
+
+      border-radius:
+        14px
+        10px
+        10px
+        10px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #f5d355,
+          #eba844
+        );
+
+      border:
+        3px solid
+        rgba(142,104,28,.22);
+
+      box-shadow:
+        0 12px 20px
+        rgba(37,88,66,.18);
+    }
+
+    .truck-bed {
+      position: absolute;
+
+      left: 30px;
+      bottom: 40px;
+
+      width: 160px;
+      height: 48px;
+
+      overflow: hidden;
+
+      border-radius: 8px;
+
+      background:
+        linear-gradient(
+          180deg,
+          #52756e,
+          #344d48
+        );
+
+      border:
+        2px solid
+        rgba(12,64,57,.2);
+
+      box-shadow:
+        inset
+        0 7px 11px
+        rgba(0,0,0,.18);
+    }
+
+    .truck-cab {
+      position: absolute;
+
+      right: 27px;
+      bottom: 28px;
+
+      width: 95px;
+      height: 82px;
+
+      border-radius:
+        18px
+        20px
+        10px
+        12px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #ff8267,
+          #ee5d5f
+        );
+
+      border:
+        3px solid
+        rgba(175,62,58,.2);
+
+      box-shadow:
+        0 10px 18px
+        rgba(117,69,45,.18);
+    }
+
+    .truck-window {
+      position: absolute;
+
+      left: 16px;
+      top: 11px;
+
+      width: 47px;
+      height: 31px;
+
+      border-radius:
+        11px
+        11px
+        8px
+        8px;
+
+      background:
+        linear-gradient(
+          145deg,
+          #efffff,
+          #b7eeed
+        );
+
+      border:
+        2px solid
+        rgba(255,255,255,.5);
+    }
+
+    .truck-light {
+      position: absolute;
+
+      right: -4px;
+      top: 43px;
+
+      width: 12px;
+      height: 12px;
+
+      border-radius: 50%;
+
+      background:
+        #fff5ac;
+
+      box-shadow:
+        0 0 14px
+        rgba(255,245,172,.9);
+    }
+
+    .truck-bumper {
+      position: absolute;
+
+      right: 14px;
+      bottom: 24px;
+
+      width: 20px;
+      height: 11px;
+
+      border-radius:
+        0
+        0
+        8px
+        8px;
+
+      background:
+        #465958;
+    }
+
+    .wheel {
+      position: absolute;
+
+      bottom: 0;
+
+      width: 52px;
+      height: 52px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle at center,
+          #e2e7dc 0 20%,
+          #292e2c 21% 55%,
+          #111514 56% 100%
+        );
+
+      box-shadow:
+        0 7px 14px
+        rgba(0,0,0,.2);
+
+      animation:
+        wheel-spin
+        .8s
+        linear
+        infinite
+        paused;
+    }
+
+    .truck.moving
+    .wheel {
+      animation-play-state:
+        running;
+    }
+
+    .wheel.left {
+      left: 53px;
+    }
+
+    .wheel.right {
+      right: 43px;
+    }
+
+    @keyframes wheel-spin {
+
+      from {
+        transform:
+          rotate(0deg);
+      }
+
+      to {
+        transform:
+          rotate(360deg);
+      }
+    }
+
+    .truck-shadow {
+      position: absolute;
+
+      left: 30px;
+      right: 24px;
+      bottom: -4px;
+
+      height: 16px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(3,81,73,.24);
+
+      filter:
+        blur(6px);
+    }
+
+    /* FLYING PHONES */
+
+    .flying-phone {
+      position: absolute;
+
+      z-index: 110;
+
+      width: 108px;
+      height: 112px;
+
+      object-fit: contain;
+
+      pointer-events: none;
+
+      opacity: 0;
+
+      mix-blend-mode:
+        multiply;
+
+      filter:
+        contrast(1.05)
+        saturate(1.05);
+
+      will-change:
+        transform,
+        opacity;
+    }
+
+    /* CONFETTI */
+
+    .confetti-layer {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 115;
+
+      overflow: hidden;
+
+      pointer-events: none;
+    }
+
+    .confetti {
+      position: absolute;
+
+      top: -18px;
+
+      width: 8px;
+      height: 14px;
+
+      border-radius: 2px;
+
+      opacity: 0;
+    }
+
+    /* FINAL */
+
+    .final-result {
+      position: absolute;
+
+      z-index: 140;
+
+      left: 50%;
+      top: 45%;
+
+      width:
+        min(
+          calc(100% - 46px),
+          320px
+        );
+
+      padding:
+        28px
+        22px
+        26px;
+
+      transform:
+        translate(-50%,-50%)
+        scale(.82);
+
+      opacity: 0;
+      visibility: hidden;
+
+      border-radius: 26px;
+
+      text-align: center;
+
+      color: #27272b;
+
+      background:
+        rgba(255,255,255,.95);
+
+      border:
+        1px solid
+        rgba(255,255,255,.86);
+
+      box-shadow:
+        0 24px 55px
+        rgba(4,89,79,.26);
+
+      backdrop-filter:
+        blur(18px);
+
+      transition:
+        opacity .4s ease,
+        transform .5s
+        cubic-bezier(.2,1,.25,1),
+        visibility .4s ease;
+    }
+
+    .final-result.visible {
+      opacity: 1;
+      visibility: visible;
+
+      transform:
+        translate(-50%,-50%)
+        scale(1);
+    }
+
+    .final-check {
+      position: relative;
+
+      width: 76px;
+      height: 76px;
+
+      margin:
+        0 auto 17px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          145deg,
+          #45e58b,
+          #18bd63
+        );
+
+      box-shadow:
+        0 10px 24px
+        rgba(20,190,98,.24);
+    }
+
+    .final-check::before {
+      content: "";
+
+      position: absolute;
+
+      inset: -6px;
+
+      border:
+        2px solid
+        rgba(35,209,115,.25);
+
+      border-radius: 50%;
+    }
+
+    .final-check-icon {
+      width: 34px;
+      height: 20px;
+
+      border-left:
+        6px solid white;
+
+      border-bottom:
+        6px solid white;
+
+      transform:
+        translateY(-4px)
+        rotate(-45deg);
+    }
+
+    .final-title {
+      font-size: 23px;
+      font-weight: 900;
+
+      line-height: 1.08;
+
+      letter-spacing: -.04em;
+    }
+
+    .final-text {
+      margin-top: 8px;
+
+      color:
+        #6d6d73;
+
+      font-size: 14px;
+      font-weight: 650;
+
+      line-height: 1.4;
+    }
+
+    .final-button {
+      width: 100%;
+      height: 48px;
+
+      margin-top: 18px;
+
+      border-radius: 14px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          #f89853,
+          #ee5b61
+        );
+
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    @media (max-height:720px) {
+
+      .phone-card {
+        height: 110px;
+
+        grid-template-columns:
+          102px
+          1fr
+          48px;
+      }
+
+      .phone-image-area {
+        width: 102px;
+        height: 91px;
+
+        border-radius: 12px;
+      }
+
+      .phone-image {
+        max-width: 92px;
+        max-height: 82px;
+      }
+
+      .model {
+        font-size: 16px;
+      }
+
+      .select-button {
+        width: 45px;
+        height: 45px;
+      }
+
+      .truck-scene {
+        bottom: 44px;
+
+        transform:
+          translateX(-50%)
+          scale(.92);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div
+    class="app"
+    id="app"
+  >
+
+    <div class="texture"></div>
+
+    <div class="glow one"></div>
+
+    <div class="glow two"></div>
+
+    <main
+      class="catalog"
+      id="catalog"
+    >
+
+      <div
+        class="phone-list"
+        id="phoneList"
+      ></div>
+
+    </main>
+
+    <div class="bottom-panel">
+
+      <button
+        class="cta"
+        id="cta"
+        type="button"
+      >
+        Get insights
+      </button>
+
+    </div>
+
+    <div
+      class="delivery-overlay"
+      id="deliveryOverlay"
+    >
+
+      <div class="road"></div>
+
+      <div
+        class="truck-scene"
+        id="truckScene"
+      >
+
+        <div
+          class="truck"
+          id="truck"
+        >
+
+          <div class="truck-shadow"></div>
+
+          <div class="truck-body"></div>
+
+          <div class="truck-bed"></div>
+
+          <div class="truck-cab">
+
+            <div class="truck-window"></div>
+
+            <div class="truck-light"></div>
+
+            <div class="truck-bumper"></div>
+
+          </div>
+
+          <div class="wheel left"></div>
+
+          <div class="wheel right"></div>
+
+        </div>
+
+      </div>
+
+      <div
+        class="confetti-layer"
+        id="confettiLayer"
+      ></div>
+
+      <div
+        class="final-result"
+        id="finalResult"
+      >
+
+        <div class="final-check">
+
+          <div class="final-check-icon"></div>
+
+        </div>
+
+        <div class="final-title">
+          Your phones are on the way!
+        </div>
+
+        <div class="final-text">
+          Your selected Android phones are heading to you.
+        </div>
+
+        <button
+          class="final-button"
+          id="backButton"
+          type="button"
+        >
+          Choose more phones
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const phones = [
+
+      {
+        id: "galaxy-a16",
+        brand: "Samsung",
+        model: "Galaxy A16",
+        storage: "128 GB",
+        image:
+          "https://cdn.comfy.ua/media/catalog/product/cache/5/image/600x/9df78eab33525d08d6e5fb8d27136e95/s/m/sm-a165f_galaxy_a16_lte_black_front.jpg"
+      },
+
+      {
+        id: "galaxy-a17",
+        brand: "Samsung",
+        model: "Galaxy A17",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_91d308788726636e27d106f30acded2f.jpg"
+      },
+
+      {
+        id: "galaxy-a26",
+        brand: "Samsung",
+        model: "Galaxy A26 5G",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_359d50c243f3fab8845b6ee8c5078915.jpg"
+      },
+
+      {
+        id: "galaxy-a36",
+        brand: "Samsung",
+        model: "Galaxy A36 5G",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_36570a9561171997703e6303ddae86fa.jpg"
+      },
+
+      {
+        id: "galaxy-a55",
+        brand: "Samsung",
+        model: "Galaxy A55 5G",
+        storage: "256 GB",
+        image:
+          "https://i.allo.ua/media/catalog/product/cache/3/image/710x600/602f0fa2c1f0d1ba5e241f914e856ff9/a/5/a55_partner.com_product-combo-short_navy_.webp"
+      },
+
+      {
+        id: "galaxy-a56",
+        brand: "Samsung",
+        model: "Galaxy A56 5G",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_8f83d93860572ccfc20de6f81911de66.jpg"
+      },
+
+      {
+        id: "galaxy-s24-fe",
+        brand: "Samsung",
+        model: "Galaxy S24 FE",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_7b8d76770b05a6b2ba6bedeb855149b9.jpg"
+      },
+
+      {
+        id: "galaxy-s25",
+        brand: "Samsung",
+        model: "Galaxy S25",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/6f6f652b3f50172e00556f1722320766.jpg"
+      },
+
+      {
+        id: "galaxy-s25-ultra",
+        brand: "Samsung",
+        model: "Galaxy S25 Ultra",
+        storage: "512 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_2773c71edd1bf293270a125416dc7b40.jpg"
+      },
+
+      {
+        id: "galaxy-flip7",
+        brand: "Samsung",
+        model: "Galaxy Z Flip7",
+        storage: "256 GB",
+        image:
+          "https://www.samsung-online.com.ua/uploads/shop/products/large/c_a0375f0fb93b91ff88d3c9a7e40be91f.jpg"
+      }
+
+    ];
+
+    const state = {
+      selected: []
+    };
+
+    const $ =
+      selector =>
+        document.querySelector(
+          selector
+        );
+
+    const app =
+      $("#app");
+
+    const catalog =
+      $("#catalog");
+
+    const phoneList =
+      $("#phoneList");
+
+    const cta =
+      $("#cta");
+
+    const deliveryOverlay =
+      $("#deliveryOverlay");
+
+    const truck =
+      $("#truck");
+
+    const truckScene =
+      $("#truckScene");
+
+    const confettiLayer =
+      $("#confettiLayer");
+
+    const finalResult =
+      $("#finalResult");
+
+    const backButton =
+      $("#backButton");
+
+    function renderPhones() {
+
+      const scrollPosition =
+        catalog.scrollTop;
+
+      phoneList.innerHTML =
+        "";
+
+      phones.forEach(
+        phone => {
+
+          const selected =
+            state.selected.includes(
+              phone.id
+            );
+
+          const card =
+            document.createElement(
+              "article"
+            );
+
+          card.className =
+            "phone-card" +
+            (
+              selected
+                ? " selected"
+                : ""
+            );
+
+          card.innerHTML =
+            `
+              <div class="phone-image-area">
+
+                <img
+                  class="phone-image"
+                  src="${phone.image}"
+                  alt="${phone.model}"
+                  draggable="false"
+                >
+
+                <div class="android-fallback"></div>
+
+              </div>
+
+              <div class="phone-data">
+
+                <div class="brand">
+                  ${phone.brand}
+                </div>
+
+                <div class="model">
+                  ${phone.model}
+                </div>
+
+                <div class="storage">
+                  ${phone.storage}
+                </div>
+
+              </div>
+
+              <button
+                class="
+                  select-button
+                  ${
+                    selected
+                      ? "selected"
+                      : ""
+                  }
+                "
+                type="button"
+                aria-label="Select ${phone.model}"
+              >
+
+                <div class="plus-icon"></div>
+
+                <div class="check-icon"></div>
+
+              </button>
+            `;
+
+          const image =
+            card.querySelector(
+              ".phone-image"
+            );
+
+          const fallback =
+            card.querySelector(
+              ".android-fallback"
+            );
+
+          image.addEventListener(
+            "error",
+            () => {
+
+              image.style.display =
+                "none";
+
+              fallback.style.display =
+                "block";
+            },
+            {
+              once: true
+            }
+          );
+
+          card
+            .querySelector(
+              ".select-button"
+            )
+            .addEventListener(
+              "click",
+              event => {
+
+                event.stopPropagation();
+
+                togglePhone(
+                  phone.id
+                );
+              }
+            );
+
+          card.addEventListener(
+            "click",
+            event => {
+
+              if (
+                event.target.closest(
+                  ".select-button"
+                )
+              ) {
+                return;
+              }
+
+              togglePhone(
+                phone.id
+              );
+            }
+          );
+
+          phoneList.appendChild(
+            card
+          );
+        }
+      );
+
+      requestAnimationFrame(
+        () => {
+
+          catalog.scrollTop =
+            scrollPosition;
+        }
+      );
+    }
+
+    function togglePhone(
+      id
+    ) {
+
+      const index =
+        state.selected.indexOf(
+          id
+        );
+
+      if (
+        index >= 0
+      ) {
+
+        state.selected.splice(
+          index,
+          1
+        );
+
+      } else {
+
+        state.selected.push(
+          id
+        );
+      }
+
+      renderPhones();
+    }
+
+    cta.addEventListener(
+      "click",
+      () => {
+
+        if (
+          state.selected.length ===
+          0
+        ) {
+
+          cta.classList.remove(
+            "shake"
+          );
+
+          void cta.offsetWidth;
+
+          cta.classList.add(
+            "shake"
+          );
+
+          return;
+        }
+
+        startDeliverySequence();
+      }
+    );
+
+    function startDeliverySequence() {
+
+      deliveryOverlay.classList.add(
+        "visible"
+      );
+
+      finalResult.classList.remove(
+        "visible"
+      );
+
+      truck.classList.remove(
+        "drive-away",
+        "moving"
+      );
+
+      truckScene.style.opacity =
+        "1";
+
+      truckScene.style.transform =
+        "translateX(-50%)";
+
+      confettiLayer.innerHTML =
+        "";
+
+      document
+        .querySelectorAll(
+          ".flying-phone"
+        )
+        .forEach(
+          element =>
+            element.remove()
+        );
+
+      const selectedPhones =
+        state.selected
+          .map(
+            id =>
+              phones.find(
+                phone =>
+                  phone.id === id
+              )
+          )
+          .filter(Boolean)
+          .slice(0,6);
+
+      selectedPhones.forEach(
+        (
+          phone,
+          index
+        ) => {
+
+          const ghost =
+            document.createElement(
+              "img"
+            );
+
+          ghost.className =
+            "flying-phone";
+
+          ghost.src =
+            phone.image;
+
+          ghost.alt =
+            "";
+
+          const column =
+            index % 3;
+
+          const row =
+            Math.floor(
+              index / 3
+            );
+
+          const initialX =
+            28 +
+            column * 118;
+
+          const initialY =
+            28 +
+            row * 64;
+
+          ghost.style.left =
+            `${initialX}px`;
+
+          ghost.style.top =
+            `${initialY}px`;
+
+          deliveryOverlay.appendChild(
+            ghost
+          );
+
+          const targetLeft =
+            app.clientWidth / 2 -
+            140 +
+            column * 32;
+
+          const targetTop =
+            app.clientHeight -
+            155 +
+            row * 3;
+
+          const deltaX =
+            targetLeft -
+            initialX;
+
+          const deltaY =
+            targetTop -
+            initialY;
+
+          const animation =
+            ghost.animate(
+              [
+                {
+                  opacity: 0,
+
+                  transform:
+                    `
+                      translate3d(
+                        0,
+                        -20px,
+                        0
+                      )
+                      scale(.82)
+                      rotate(-6deg)
+                    `
+                },
+
+                {
+                  opacity: 1,
+
+                  transform:
+                    `
+                      translate3d(
+                        0,
+                        0,
+                        0
+                      )
+                      scale(1)
+                      rotate(0deg)
+                    `,
+
+                  offset: .14
+                },
+
+                {
+                  opacity: 1,
+
+                  transform:
+                    `
+                      translate3d(
+                        ${deltaX * .45}px,
+                        ${deltaY * .5}px,
+                        0
+                      )
+                      scale(.78)
+                      rotate(
+                        ${
+                          index % 2
+                            ? 10
+                            : -10
+                        }deg
+                      )
+                    `,
+
+                  offset: .62
+                },
+
+                {
+                  opacity: .95,
+
+                  transform:
+                    `
+                      translate3d(
+                        ${deltaX}px,
+                        ${deltaY}px,
+                        0
+                      )
+                      scale(.35)
+                      rotate(
+                        ${
+                          index % 2
+                            ? 16
+                            : -16
+                        }deg
+                      )
+                    `
+                }
+              ],
+
+              {
+                duration:
+                  1200,
+
+                delay:
+                  160 +
+                  index * 180,
+
+                easing:
+                  "cubic-bezier(.2,.72,.2,1)",
+
+                fill:
+                  "forwards"
+              }
+            );
+
+          animation.onfinish =
+            () => {
+
+              ghost.animate(
+                [
+                  {
+                    opacity: .95
+                  },
+
+                  {
+                    opacity: 0,
+
+                    transform:
+                      `
+                        translate3d(
+                          ${deltaX}px,
+                          ${deltaY + 22}px,
+                          0
+                        )
+                        scale(.2)
+                      `
+                  }
+                ],
+
+                {
+                  duration: 220,
+
+                  fill:
+                    "forwards"
+                }
+              );
+            };
+        }
+      );
+
+      window.setTimeout(
+        () => {
+
+          truck.classList.add(
+            "moving"
+          );
+
+        },
+        1500
+      );
+
+      window.setTimeout(
+        () => {
+
+          createConfetti();
+
+          truck.classList.add(
+            "drive-away"
+          );
+
+        },
+        2050
+      );
+
+      window.setTimeout(
+        () => {
+
+          truckScene.style.opacity =
+            "0";
+
+        },
+        3300
+      );
+
+      window.setTimeout(
+        () => {
+
+          finalResult.classList.add(
+            "visible"
+          );
+
+        },
+        3000
+      );
+    }
+
+    function createConfetti() {
+
+      confettiLayer.innerHTML =
+        "";
+
+      const colors = [
+        "#ffffff",
+        "#dfff59",
+        "#68e98f",
+        "#20e0c7",
+        "#ff7668",
+        "#ffc64d",
+        "#7ce9ef",
+        "#ff987e"
+      ];
+
+      for (
+        let i = 0;
+        i < 75;
+        i++
+      ) {
+
+        const piece =
+          document.createElement(
+            "span"
+          );
+
+        piece.className =
+          "confetti";
+
+        piece.style.left =
+          `${Math.random() * 100}%`;
+
+        piece.style.background =
+          colors[
+            Math.floor(
+              Math.random() *
+              colors.length
+            )
+          ];
+
+        piece.style.width =
+          `${
+            5 +
+            Math.random() * 6
+          }px`;
+
+        piece.style.height =
+          `${
+            8 +
+            Math.random() * 9
+          }px`;
+
+        confettiLayer.appendChild(
+          piece
+        );
+
+        const drift =
+          (
+            Math.random() -
+            .5
+          ) * 180;
+
+        const rotation =
+          Math.random() * 160;
+
+        const animation =
+          piece.animate(
+            [
+              {
+                opacity: 0,
+
+                transform:
+                  `
+                    translate3d(
+                      0,
+                      -22px,
+                      0
+                    )
+                    rotate(
+                      ${rotation}deg
+                    )
+                  `
+              },
+
+              {
+                opacity: 1,
+
+                offset: .08
+              },
+
+              {
+                opacity: 0,
+
+                transform:
+                  `
+                    translate3d(
+                      ${drift}px,
+                      ${app.clientHeight + 80}px,
+                      0
+                    )
+                    rotate(
+                      ${rotation + 700}deg
+                    )
+                  `
+              }
+            ],
+
+            {
+              duration:
+                1900 +
+                Math.random() * 1200,
+
+              delay:
+                Math.random() * 350,
+
+              easing:
+                "cubic-bezier(.18,.55,.35,1)",
+
+              fill:
+                "forwards"
+            }
+          );
+
+        animation.onfinish =
+          () => {
+
+            piece.remove();
+          };
+      }
+    }
+
+    backButton.addEventListener(
+      "click",
+      () => {
+
+        deliveryOverlay.classList.remove(
+          "visible"
+        );
+
+        finalResult.classList.remove(
+          "visible"
+        );
+
+        truck.classList.remove(
+          "drive-away",
+          "moving"
+        );
+
+        truckScene.style.opacity =
+          "1";
+
+        truckScene.style.transform =
+          "translateX(-50%)";
+
+        confettiLayer.innerHTML =
+          "";
+
+        document
+          .querySelectorAll(
+            ".flying-phone"
+          )
+          .forEach(
+            element =>
+              element.remove()
+          );
+      }
+    );
+
+    phones.forEach(
+      phone => {
+
+        const image =
+          new Image();
+
+        image.src =
+          phone.image;
+      }
+    );
+
+    renderPhones();
+
+  </script>
+
+</body>
+</html>
